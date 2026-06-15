@@ -16,6 +16,8 @@ def index():
 def get_weather():
     # city name is coming from formdata
     city = request.args.get("city")
+    if not city:
+        return render_template("index.html")
     weather_data = get_current_weather(city)
     return render_template(
         "weather.html",
