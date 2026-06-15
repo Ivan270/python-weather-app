@@ -16,9 +16,17 @@ def index():
 def get_weather():
     # city name is coming from formdata
     city = request.args.get("city")
-    if not city:
-        return render_template("index.html")
+
+    # Validation: empty strings or only spaces
+    if not bool(city.strip()):
+        city = "Santiago"  # default value
+
     weather_data = get_current_weather(city)
+
+    # Validation for not found city in API
+    if not weather_data.get("cod") == 200:
+        return render_template("city-not-found.html", city=city)
+
     return render_template(
         "weather.html",
         title=weather_data["name"],
