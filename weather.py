@@ -17,6 +17,11 @@ def get_current_weather(city="Santiago"):
 if __name__ == "__main__":
     print("\n*** Get Current Weather Condicions ***\n")
     city = input("Please Enter a city name: ")
+
+    # Validation: empty strings or only spaces
+    if not bool(city.strip()):
+        city = "Santiago"  # default value
+
     weather_data = get_current_weather(city)
 
     print("\n")
